@@ -1,0 +1,88 @@
+{
+    "Name": "Audio Profile Toggle",
+    "Version": "0.2.0.0",
+    "Author": "Charles Tait",
+    "Actions": [
+        {
+            "Name": "Toggle Audio Profile",
+            "UUID": "com.charles-tait.audio-profile-toggle.toggle",
+            "Icon": "imgs/actions/audio/gaming",
+            "Tooltip": "Toggle between Gaming and Desktop audio profiles.",
+            "PropertyInspectorPath": "ui/audio-profile.html",
+            "Controllers": [
+                "Keypad"
+            ],
+            "States": [
+                {
+                    "Image": "imgs/actions/audio/gaming",
+                    "Title": "",
+                    "TitleAlignment": "bottom"
+                },
+                {
+                    "Image": "imgs/actions/audio/desktop",
+                    "Title": "",
+                    "TitleAlignment": "bottom"
+                },
+                {
+                    "Image": "imgs/actions/audio/mixed",
+                    "Title": "",
+                    "TitleAlignment": "bottom"
+                }
+            ]
+        },
+        {
+            "Name": "Set Gaming Profile",
+            "UUID": "com.charles-tait.audio-profile-toggle.set-gaming",
+            "Icon": "imgs/actions/audio/gaming",
+            "Tooltip": "Set the Gaming audio profile.",
+            "PropertyInspectorPath": "ui/audio-profile.html",
+            "Controllers": [
+                "Keypad"
+            ],
+            "States": [
+                {
+                    "Image": "imgs/actions/audio/gaming",
+                    "Title": "",
+                    "TitleAlignment": "bottom"
+                }
+            ]
+        },
+        {
+            "Name": "Set Desktop Profile",
+            "UUID": "com.charles-tait.audio-profile-toggle.set-desktop",
+            "Icon": "imgs/actions/audio/desktop",
+            "Tooltip": "Set the Desktop audio profile.",
+            "PropertyInspectorPath": "ui/audio-profile.html",
+            "Controllers": [
+                "Keypad"
+            ],
+            "States": [
+                {
+                    "Image": "imgs/actions/audio/desktop",
+                    "Title": "",
+                    "TitleAlignment": "bottom"
+                }
+            ]
+        }
+    ],
+    "Category": "Audio Profile Toggle",
+    "CategoryIcon": "imgs/plugin/category-icon",
+    "CodePath": "bin/plugin.js",
+    "Description": "Toggle Windows audio input/output profiles using SoundVolumeView",
+    "Icon": "imgs/plugin/marketplace",
+    "SDKVersion": 3,
+    "Software": {
+        "MinimumVersion": "7.1"
+    },
+    "OS": [
+        {
+            "Platform": "windows",
+            "MinimumVersion": "10"
+        }
+    ],
+    "Nodejs": {
+        "Version": "24",
+        "Debug": "enabled"
+    },
+    "UUID": "com.charles-tait.audio-profile-toggle"
+}

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head lang="en">
+    <title>Audio Profile Settings</title>
+    <meta charset="utf-8" />
+    <script src="https://sdpi-components.dev/releases/v4/sdpi-components.js"></script>
+</head>
+
+<body>
+    <sdpi-heading>Gaming Profile</sdpi-heading>
+
+    <sdpi-item label="Gaming Output">
+        <sdpi-textfield
+            setting="gamingOutputId"
+            default="7.1 Surround Sound\Device\Speakers\Render">
+        </sdpi-textfield>
+    </sdpi-item>
+
+    <sdpi-item label="Gaming Input">
+        <sdpi-textfield
+            setting="gamingInputId"
+            default="Razer BlackShark V2 X USB\Device\Razer headset Mic\Capture">
+        </sdpi-textfield>
+    </sdpi-item>
+
+    <sdpi-heading>Desktop Profile</sdpi-heading>
+
+    <sdpi-item label="Desktop Output">
+        <sdpi-textfield
+            setting="desktopOutputId"
+            default="Xiaomi Desktop Speaker-0588\Device\Speakers\Render">
+        </sdpi-textfield>
+    </sdpi-item>
+
+    <sdpi-item label="Desktop Input">
+        <sdpi-textfield
+            setting="desktopInputId"
+            default="Xiaomi Desktop Speaker-0588\Device\Microphone\Capture">
+        </sdpi-textfield>
+    </sdpi-item>
+</body>
+</html>
