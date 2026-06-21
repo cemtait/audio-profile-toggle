@@ -6,7 +6,7 @@
         {
             "Name": "Toggle Audio Profile",
             "UUID": "com.charles-tait.audio-profile-toggle.toggle",
-            "Icon": "imgs/actions/audio/gaming",
+            "Icon": "imgs/actions/audio/actionGaming",
             "Tooltip": "Toggle between Gaming and Desktop audio profiles.",
             "PropertyInspectorPath": "ui/audio-profile.html",
             "Controllers": ["Keypad"],
@@ -26,7 +26,7 @@
         {
             "Name": "Set Gaming Profile",
             "UUID": "com.charles-tait.audio-profile-toggle.set-gaming",
-            "Icon": "imgs/actions/audio/gaming",
+            "Icon": "imgs/actions/audio/actionGaming",
             "Tooltip": "Set the Gaming audio profile.",
             "Controllers": ["Keypad"],
             "States": [
@@ -40,7 +40,7 @@
         {
             "Name": "Set Desktop Profile",
             "UUID": "com.charles-tait.audio-profile-toggle.set-desktop",
-            "Icon": "imgs/actions/audio/desktop",
+            "Icon": "imgs/actions/audio/actionDesktop",
             "Tooltip": "Set the Desktop audio profile.",
             "Controllers": ["Keypad"],
             "States": [
