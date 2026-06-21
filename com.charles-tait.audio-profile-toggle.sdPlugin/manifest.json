@@ -6,7 +6,7 @@
         {
             "Name": "Toggle Audio Profile",
             "UUID": "com.charles-tait.audio-profile-toggle.toggle",
-            "Icon": "imgs/actions/audio/actionGaming",
+            "Icon": "imgs/actions/audio/actionToggle",
             "Tooltip": "Toggle between Gaming and Desktop audio profiles.",
             "PropertyInspectorPath": "ui/audio-profile.html",
             "Controllers": ["Keypad"],
