@@ -1,42 +1,186 @@
-<!DOCTYPE html>
+<!DOCTYPE HTML>
 <html>
-<head lang="en">
-    <title>Audio Profile Settings</title>
+<head>
+    <title>Audio Profile Toggle</title>
     <meta charset="utf-8" />
-    <script src="https://sdpi-components.dev/releases/v4/sdpi-components.js"></script>
+    <script src="common.js"></script>
+    <style>
+        body {
+            font-family: "Segoe UI", sans-serif;
+            font-size: 12px;
+            color: #ddd;
+            background: #2d2d2d;
+            margin: 0;
+            padding: 12px;
+        }
+
+        .section {
+            border-top: 1px solid #444;
+            margin-top: 10px;
+            padding-top: 10px;
+        }
+
+        h2 {
+            font-size: 12px;
+            color: white;
+            margin: 0 0 8px 0;
+        }
+
+        label {
+            display: block;
+            margin: 8px 0 4px 0;
+        }
+
+        select, button {
+            width: 100%;
+            box-sizing: border-box;
+            background: #1f1f1f;
+            color: white;
+            border: 1px solid #555;
+            border-radius: 4px;
+            padding: 5px;
+            font-size: 12px;
+        }
+
+        button {
+            margin-top: 12px;
+            background: #3b3b3b;
+        }
+
+        #status {
+            margin-top: 10px;
+            color: #aaa;
+            min-height: 16px;
+            white-space: pre-wrap;
+        }
+    </style>
 </head>
 
 <body>
-    <sdpi-heading>Gaming Profile</sdpi-heading>
+    <div class="section">
+        <h2>Gaming Profile</h2>
 
-    <sdpi-item label="Gaming Output">
-        <sdpi-textfield
-            setting="gamingOutputId"
-            default="7.1 Surround Sound\Device\Speakers\Render">
-        </sdpi-textfield>
-    </sdpi-item>
+        <label>Output</label>
+        <select id="gamingOutputId" onchange="saveSettings();"></select>
 
-    <sdpi-item label="Gaming Input">
-        <sdpi-textfield
-            setting="gamingInputId"
-            default="Razer BlackShark V2 X USB\Device\Razer headset Mic\Capture">
-        </sdpi-textfield>
-    </sdpi-item>
+        <label>Input</label>
+        <select id="gamingInputId" onchange="saveSettings();"></select>
+    </div>
 
-    <sdpi-heading>Desktop Profile</sdpi-heading>
+    <div class="section">
+        <h2>Desktop Profile</h2>
 
-    <sdpi-item label="Desktop Output">
-        <sdpi-textfield
-            setting="desktopOutputId"
-            default="Xiaomi Desktop Speaker-0588\Device\Speakers\Render">
-        </sdpi-textfield>
-    </sdpi-item>
+        <label>Output</label>
+        <select id="desktopOutputId" onchange="saveSettings();"></select>
 
-    <sdpi-item label="Desktop Input">
-        <sdpi-textfield
-            setting="desktopInputId"
-            default="Xiaomi Desktop Speaker-0588\Device\Microphone\Capture">
-        </sdpi-textfield>
-    </sdpi-item>
+        <label>Input</label>
+        <select id="desktopInputId" onchange="saveSettings();"></select>
+    </div>
+
+    <button onclick="refreshDevices();">Refresh Devices</button>
+
+    <div id="status">Loading devices...</div>
+
+    <script>
+        var uuid;
+        var actionInfo;
+        var settings = {};
+        var outputDevices = [];
+        var inputDevices = [];
+
+        $SD.on('connected', function (jsonObj) {
+            uuid = jsonObj.uuid;
+            actionInfo = jsonObj.actionInfo;
+            requestDevices(false);
+        });
+
+        $SD.on('sendToPropertyInspector', function (jsonObj) {
+            var payload = jsonObj.payload || {};
+
+            if (payload.event === "saveProfiles") {
+                setStatus("Saved. Set Profile actions will use these devices.");
+                return;
+            }
+
+            if (payload.event !== "getDeviceList") return;
+
+            if (payload.error) {
+                setStatus("Error: " + payload.error);
+                return;
+            }
+
+            settings = payload.settings || {};
+            outputDevices = payload.outputDevices || [];
+            inputDevices = payload.inputDevices || [];
+
+            populateSelects();
+
+            setStatus("Loaded " + outputDevices.length + " outputs and " + inputDevices.length + " inputs.");
+        });
+
+        function requestDevices(forceRefresh) {
+            setStatus(forceRefresh ? "Refreshing devices..." : "Loading devices...");
+
+            $SD.api.sendToPlugin(uuid, actionInfo, {
+                event: "getDeviceList",
+                forceRefresh: forceRefresh
+            });
+        }
+
+        function refreshDevices() {
+            requestDevices(true);
+        }
+
+        function populateSelects() {
+            fillSelect("gamingOutputId", outputDevices, settings.gamingOutputId);
+            fillSelect("desktopOutputId", outputDevices, settings.desktopOutputId);
+            fillSelect("gamingInputId", inputDevices, settings.gamingInputId);
+            fillSelect("desktopInputId", inputDevices, settings.desktopInputId);
+        }
+
+        function fillSelect(id, devices, selectedValue) {
+            var select = document.getElementById(id);
+
+            while (select.firstChild) {
+                select.removeChild(select.firstChild);
+            }
+
+            devices.forEach(function (device) {
+                var option = document.createElement("option");
+                option.value = device.id;
+                option.textContent = device.label;
+
+                if (device.id === selectedValue) {
+                    option.selected = true;
+                }
+
+                select.appendChild(option);
+            });
+
+            if (selectedValue && !Array.prototype.some.call(select.options, function (o) { return o.value === selectedValue; })) {
+                var saved = document.createElement("option");
+                saved.value = selectedValue;
+                saved.textContent = selectedValue + " (saved)";
+                saved.selected = true;
+                select.appendChild(saved);
+            }
+        }
+
+        function saveSettings() {
+            settings.gamingOutputId = document.getElementById("gamingOutputId").value;
+            settings.gamingInputId = document.getElementById("gamingInputId").value;
+            settings.desktopOutputId = document.getElementById("desktopOutputId").value;
+            settings.desktopInputId = document.getElementById("desktopInputId").value;
+
+            $SD.api.sendToPlugin(uuid, actionInfo, {
+                event: "saveProfiles",
+                settings: settings
+            });
+        }
+
+        function setStatus(text) {
+            document.getElementById("status").textContent = text;
+        }
+    </script>
 </body>
 </html>
