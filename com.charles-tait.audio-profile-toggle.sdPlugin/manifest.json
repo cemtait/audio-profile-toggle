@@ -12,14 +12,19 @@
             "Controllers": ["Keypad"],
             "States": [
                 {
-                    "Image": "imgs/actions/audio/gaming",
-                    "Title": "",
-                    "TitleAlignment": "bottom"
+                "Image": "imgs/actions/audio/gaming",
+                "Title": "",
+                "TitleAlignment": "bottom"
+                },           
+                {
+                "Image": "imgs/actions/audio/desktop",
+                "Title": "",
+                "TitleAlignment": "bottom"
                 },
                 {
-                    "Image": "imgs/actions/audio/desktop",
-                    "Title": "",
-                    "TitleAlignment": "bottom"
+                "Image": "imgs/actions/audio/mixed",
+                "Title": "",
+                "TitleAlignment": "bottom"
                 }
             ]
         },
